@@ -205,7 +205,7 @@
 
     - name: Create a firewall configuration item
       register: r_palo_fw_ci
-      when: lookup('env', 'SN_HOST')
+      when: lookup('env', 'SN_HOST') | length > 0
       servicenow.itsm.configuration_item:
         name: "{{ panos_demo_prefix }}-fw"
         short_description: created by ansible for panos demo
@@ -225,7 +225,7 @@
     - name: Connect and configure firewall admin password
       tags: config_fw
       when:
-        - r_palo_fw['instances'] | length
+        - r_palo_fw['instances'] | length > 0
       block:
         - name: Wait for port 22 to become open and contain "OpenSSH"
           ansible.builtin.wait_for:
